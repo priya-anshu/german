@@ -1,5 +1,6 @@
     "use client";
 
+    import SpeakPractice from "./SpeakPractice";
     import LearnSections from "./LearnSections";
     import Link from "next/link";
     import { useState } from "react";
@@ -235,23 +236,7 @@
             )}
 
             {tab === "speak" && (
-            <div>
-                <p className="mb-3 text-sm text-stone-500">
-                Listen, then say each phrase out loud. Repeat until it feels
-                natural. Mic scoring comes in the next part.
-                </p>
-                <div className="space-y-2">
-                {lesson.speak.map((p) => (
-                    <div
-                    key={p}
-                    className="flex items-center gap-3 rounded-xl border border-stone-200 p-3"
-                    >
-                    <SpeakButton text={p} />
-                    <p className="min-w-0 flex-1 text-lg font-semibold">{p}</p>
-                    </div>
-                ))}
-                </div>
-            </div>
+            <SpeakPractice key={lesson.id} phrases={lesson.speak} />
             )}
 
             {tab === "write" && <WriteTab key={lesson.id} tasks={lesson.write} />}

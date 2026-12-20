@@ -1,13 +1,14 @@
     import { Suspense } from "react";
     import NavLinks from "./NavLinks";
+import Logo from "./Logo";
 
-    export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({ children }: { children: React.ReactNode }) {
     return (
         <div className="min-h-dvh">
         {/* Desktop sidebar */}
         <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-stone-200 bg-white p-5 lg:flex">
             <div className="mb-8 flex items-center gap-3">
-            <div className="h-9 w-2 rounded bg-gradient-to-b from-black via-red-600 to-yellow-400" />
+            <Logo size={40} />
             <div>
                 <p className="text-lg font-extrabold leading-tight">German</p>
                 <p className="text-xs text-stone-500">Learn, read, speak and write</p>
@@ -20,7 +21,7 @@
 
         {/* Mobile top bar */}
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-stone-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
-            <div className="h-8 w-1.5 rounded bg-gradient-to-b from-black via-red-600 to-yellow-400" />
+            <Logo size={36} />
             <div>
             <p className="text-lg font-extrabold leading-tight">German</p>
             <p className="text-xs text-stone-500">Learn, read, speak and write</p>

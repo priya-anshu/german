@@ -6,9 +6,26 @@
   const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
   export const metadata: Metadata = {
+  metadataBase: new URL("https://german-sable.vercel.app"),
+  title: {
+    default: "German – Learn, read, speak and write",
+    template: "%s | German",
+  },
+  description:
+    "Learn German step by step from A1 to advanced. Lessons, reading, speaking and writing practice.",
+  applicationName: "German",
+  appleWebApp: {
+    capable: true,
+    title: "German",
+    statusBarStyle: "default",
+  },
+  openGraph: {
     title: "German – Learn, read, speak and write",
     description: "Learn German step by step from A1 to advanced.",
-  };
+    siteName: "German",
+    type: "website",
+  },
+};
 
   export const viewport: Viewport = {
     width: "device-width",
