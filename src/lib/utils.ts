@@ -4,3 +4,10 @@
     export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
     }
+
+    export const norm = (s: string) =>
+    s
+    .toLowerCase()
+    .replace(/[.,!?;:"'()\-–]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
