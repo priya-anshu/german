@@ -1,7 +1,5 @@
     "use client";
 
-    import SpeakPractice from "./SpeakPractice";
-    import LearnSections from "./LearnSections";
     import Link from "next/link";
     import { useState } from "react";
     import {
@@ -18,13 +16,21 @@
     ScrollText,
     type LucideIcon,
     } from "lucide-react";
-    import { A1_LESSONS, isUnlocked, lessonDone, type Skill } from "@/data/levels";
+    import {
+    lessonDone,
+    lessonUnlocked,
+    levelUnlocked,
+    type Level,
+    type Skill,
+    } from "@/data/levels";
     import type { Lesson, Pair } from "@/data/types";
     import { useProgress } from "@/store/progress";
     import { useHydrated } from "@/lib/use-hydrated";
     import { speak } from "@/lib/speech";
     import { cn, norm } from "@/lib/utils";
     import SpeakButton from "./SpeakButton";
+    import SpeakPractice from "./SpeakPractice";
+    import LearnSections from "./LearnSections";
 
     const TABS: { key: Skill; label: string; icon: LucideIcon }[] = [
     { key: "learn", label: "Learn", icon: BookOpen },
@@ -93,7 +99,9 @@
                 {res[i] !== null && (
                     <p className="text-sm">
                     {res[i] ? (
-                        <span className="font-semibold text-emerald-700">Correct. </span>
+                        <span className="font-semibold text-emerald-700">
+                        Correct.{" "}
+                        </span>
                     ) : (
                         <span className="font-semibold text-red-600">Not yet. </span>
                     )}
@@ -109,17 +117,21 @@
     }
 
     export default function LessonView({
+    level,
     index,
     lesson,
     }: {
+    level: Level;
     index: number;
     lesson: Lesson | null;
     }) {
-    const meta = A1_LESSONS[index];
+    const meta = level.lessons[index];
     const hydrated = useHydrated();
     const stored = useProgress((s) => s.done);
     const toggle = useProgress((s) => s.toggle);
+    const exams = useProgress((s) => s.exams);
     const done = hydrated ? stored : {};
+    const ex = hydrated ? exams : {};
     const [tab, setTab] = useState<Skill>("learn");
     const [showEn, setShowEn] = useState(false);
 
@@ -132,14 +144,16 @@
         </Link>
     );
 
-    if (hydrated && !isUnlocked(done, index)) {
+    if (hydrated && !lessonUnlocked(done, ex, level, index)) {
         return (
         <div>
             {back}
             <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-5">
             <Lock className="h-6 w-6 shrink-0 text-stone-400" />
             <p className="font-semibold">
-                Finish the previous lesson to unlock this one.
+                {levelUnlocked(ex, level.code)
+                ? "Finish the previous lesson to unlock this one."
+                : `Pass the previous level's Mastery Check to unlock ${level.code}.`}
             </p>
             </div>
         </div>
@@ -159,19 +173,19 @@
     }
 
     const isDone = !!done[meta.id]?.includes(tab);
-    const next = A1_LESSONS[index + 1];
+    const next = level.lessons[index + 1];
 
     return (
         <div>
         {back}
+
         <div className="mb-4 rounded-3xl bg-gradient-to-br from-red-600 via-red-600 to-amber-500 p-5 text-white">
-        <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
-            A1 · Lesson {index + 1}
-        </p>
-        <h1 className="mt-1 text-2xl font-extrabold">{meta.title}</h1>
-        <p className="mt-1 text-sm text-white/85">{meta.blurb}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
+            {level.code} · Lesson {index + 1}
+            </p>
+            <h1 className="mt-1 text-2xl font-extrabold">{meta.title}</h1>
+            <p className="mt-1 text-sm text-white/85">{meta.blurb}</p>
         </div>
-        <h1 className="mb-4 text-2xl font-extrabold">{meta.title}</h1>
 
         <div className="mb-4 grid grid-cols-4 rounded-xl bg-stone-200/70 p-1 text-xs font-semibold sm:text-sm">
             {TABS.map(({ key, label, icon: Icon }) => (
@@ -181,7 +195,7 @@
                 onClick={() => setTab(key)}
                 className={cn(
                 "flex items-center justify-center gap-1.5 rounded-lg px-1 py-2.5 transition",
-                tab === key ? "bg-white shadow-sm" : "text-stone-500"
+                tab === key ? "bg-white text-red-600 shadow-sm" : "text-stone-500"
                 )}
             >
                 <Icon className="h-4 w-4" />
@@ -195,8 +209,8 @@
 
         <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
             {tab === "learn" && (
-                <LearnSections sections={lesson.learn} words={lesson.words} />
-                )}
+            <LearnSections sections={lesson.learn} words={lesson.words} />
+            )}
 
             {tab === "read" && (
             <div>

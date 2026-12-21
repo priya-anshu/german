@@ -13,7 +13,11 @@
     export default function NavLinks({ variant }: { variant: "side" | "bottom" }) {
     const path = usePathname();
     const active = (href: string) =>
-        href === "/" ? path === "/" : path.startsWith(href);
+        href === "/"
+            ? path === "/"
+            : href === "/learn"
+            ? path.startsWith("/learn") || path.startsWith("/exam")
+            : path.startsWith(href);
 
     if (variant === "side") {
         return (

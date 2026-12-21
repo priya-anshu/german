@@ -4,7 +4,9 @@
 
     type State = {
     done: DoneMap;
+    exams: Record<string, number>;
     toggle: (lessonId: string, skill: Skill) => void;
+    saveExam: (level: string, score: number) => void;
     reset: () => void;
     };
 
@@ -12,6 +14,7 @@
     persist(
         (set) => ({
         done: {},
+        exams: {},
         toggle: (lessonId, skill) =>
             set((st) => {
             const cur = st.done[lessonId] ?? [];
@@ -20,7 +23,14 @@
                 : [...cur, skill];
             return { done: { ...st.done, [lessonId]: next } };
             }),
-        reset: () => set({ done: {} }),
+        saveExam: (level, score) =>
+            set((st) => ({
+            exams: {
+                ...st.exams,
+                [level]: Math.max(st.exams[level] ?? 0, score),
+            },
+            })),
+        reset: () => set({ done: {}, exams: {} }),
         }),
         { name: "deutsch-progress" }
     )

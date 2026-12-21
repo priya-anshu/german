@@ -21,3 +21,4 @@
 
     export const getLesson = (id: string): Lesson | null =>
     ALL.find((l) => l.id === id) ?? null;
+    export const getAllLessons = () => ALL;
