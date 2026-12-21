@@ -1,7 +1,11 @@
     import { notFound } from "next/navigation";
     import LessonView from "@/components/LessonView";
-    import { findLesson } from "@/data/levels";
+    import { LEVELS, findLesson } from "@/data/levels";
     import { getLesson } from "@/data/lessons";
+
+    export function generateStaticParams() {
+    return LEVELS.flatMap((l) => l.lessons.map((m) => ({ id: m.id })));
+    }
 
     export default async function LessonPage({
     params,
